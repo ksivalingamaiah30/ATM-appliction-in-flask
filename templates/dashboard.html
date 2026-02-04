@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #72b2e7;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 400px;
+            margin: 60px auto;
+            background: #0fdb3c;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #0c76e0;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #34495e;
+            margin: 6px 0;
+        }
+
+        h4 {
+            margin-top: 20px;
+            color: #555;
+        }
+
+        input[type="number"] {
+            width: 90%;
+            padding: 10px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input[type="submit"] {
+            width: 95%;
+            padding: 10px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 5px;
+            background: #3498db;
+            color: rgb(157, 210, 231);
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background: #2980b9;
+        }
+
+        .withdraw input[type="submit"] {
+            background: #e67e22;
+        }
+
+        .withdraw input[type="submit"]:hover {
+            background: #d35400;
+        }
+
+        .delete {
+            margin-top: 20px;
+        }
+
+        .delete a {
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .delete a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Welcome, {{data.name}}</h1>
+        <h2>Account No: {{acc_no}}</h2>
+        <h2>Balance: ₹ {{data.balance}}</h2>
+
+        <h4>Deposit</h4>
+        <form action="/deposit/{{acc_no}}" method="POST">
+            <input type="number" name="amount" placeholder="Enter amount" required>
+            <input type="submit" value="Deposit">
+        </form>
+
+        <h4>Withdraw</h4>
+        <form action="/withdraw/{{acc_no}}" method="POST" class="withdraw">
+            <input type="number" name="amount" placeholder="Enter amount" required>
+            <input type="submit" value="Withdraw">
+        </form>
+
+        <div class="delete">
+            <form action="/delete/{{acc_no}}" method="POST" onsubmit="return confirm('Are you sure you want to delete this account?')">
+                <input type="submit" value="Delete Account" style="background: #e74c3c; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
